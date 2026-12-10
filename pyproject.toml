@@ -1,0 +1,79 @@
+[project]
+name = "cadbuildr-analysis"
+version = "0.1.0"
+description = "Shared structural analysis primitives and backend interfaces for CADbuildr"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10.0,<4.0.0"
+authors = [
+    {name = "CADbuildr Team"},
+]
+dependencies = [
+    "numpy>=2.2.6,<3.0.0",
+    "cadbuildr-foundation>=0.4.1,<0.5.0",
+]
+
+# The beam solver (its wheels need Python 3.12+). OpenSees and openseespy are
+# free for research, education and internal use; redistributing them in a
+# commercial application or cloud service needs a licence from their authors,
+# so they are never installed by default. See README "Licence of the beam
+# solver".
+[project.optional-dependencies]
+opensees = [
+    "openseespy>=3.7.1.2,<4.0.0; python_version >= '3.12'",
+]
+surfaces = [
+    "cadbuildr-foundation>=0.4.1,<0.5.0",
+    "cadbuildr-castiron>=0.4.0,<0.5.0",
+    "cadbuildr-ironstream>=0.4.0,<0.5.0",
+]
+gmsh = [
+    "gmsh>=4.13,<5.0",
+]
+mesh = [
+    "gmsh>=4.13,<5.0",
+    "meshio>=5.3.5,<6.0",
+]
+fem = [
+    "scikit-fem>=10.0.0,<13.0.0",
+    "scipy>=1.13,<2.0",
+]
+benchmark = [
+    "scikit-fem>=12.0,<13.0",
+    "scipy>=1.13,<2.0",
+]
+viz = [
+    "matplotlib>=3.8,<4.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0,<9.0.0",
+    "openseespy>=3.7.1.2,<4.0.0; python_version >= '3.12'",
+    "cadbuildr-castiron>=0.4.0,<0.5.0",
+    "cadbuildr-ironstream>=0.4.0,<0.5.0",
+    "gmsh>=4.13,<5.0",
+    "meshio>=5.3.5,<6.0",
+    "scikit-fem>=10.0.0,<13.0.0",
+    "scipy>=1.13,<2.0",
+]
+
+[tool.pytest.ini_options]
+markers = [
+    "integration: integration-level tests for optional backends and package flows",
+    "solver: runs an external solver (set CADBUILDR_RUN_SOLVERS=1)",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = [
+    "cadbuildr",
+]
+
+[build-system]
+requires = [
+    "hatchling>=1.27.0",
+]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+cadbuildr-foundation = { git = "https://github.com/cadbuildr/foundation", tag = "v0.4.1" }
